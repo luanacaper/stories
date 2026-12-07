@@ -79,6 +79,9 @@ h1 mark{background:none!important;color:var(--amarelo)!important;padding:0!impor
 .card h2 i{color:inherit;opacity:.7}
 .dia h3{color:var(--verde)}
 #tema{display:none}
+.baixar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.baixar a{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid var(--muted);text-decoration:none;color:inherit}
+.baixar a::before{content:'↓ '}
 </style>
 </head>
 <body>
@@ -111,6 +114,7 @@ const params = new URLSearchParams(location.search);
 let indice = [], semanas = {}, marca = params.get('marca') || 'luhcaper', semanaSel = null, diaSel = null;
 
 function esc(t){ return String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function baixar(lista){ return (lista||[]).length ? `<div class="baixar">${lista.map(a => `<a href="${esc(a.url)}" download target="_blank" rel="noopener">${esc(a.nome || 'Baixar')}</a>`).join('')}</div>` : ''; }
 function linkify(t){ return esc(t).replace(/https?:\/\/[^\s)]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`); }
 function dataDe(s){ const [a,m,d] = s.split('-').map(Number); return new Date(a, m-1, d, 12); }
 function br(s){ const [a,m,d] = s.split('-'); return d+'/'+m; }
@@ -164,6 +168,7 @@ async function render(){
   (s.temas || []).forEach(t => h += `<span class="tag">${esc(t)}</span>`);
   if (s.proporcao) h += `<span class="tag">${esc(s.proporcao)}</span>`;
   h += `</div>`;
+  if ((s.baixar||[]).length) h += `<div class="meta" style="margin-top:12px"><b>Arquivos da semana</b></div>` + baixar(s.baixar);
   if ((s.vendas||[]).length) h += `<dl class="campos" style="margin-top:12px">${s.vendas.map(v => `<dt>${esc(v.tipo || 'venda')}</dt><dd><b>${esc(v.nome)}</b>${v.quando ? ' · ' + esc(v.quando) : ''}${v.link ? '<br>' + linkify(v.link) : ''}${v.sinalizar ? '<br><small>' + esc(v.sinalizar) + '</small>' : ''}</dd>`).join('')}</dl>`;
   h += `<div class="tiras" id="tiras">${dias.map(d => { const dt = dataDe(d.data); const tot = (d.stories||[]).length; const ok = (d.stories||[]).filter((_,i) => feito(s.id+'|'+d.data+'|'+i)).length;
     return `<button class="tira ${d.data===hojeIso?'hoje':''}" data-d="${d.data}" aria-pressed="${d.data===diaSel}">${SEMC[dt.getDay()]}<small>${d.data===hojeIso ? 'hoje' : br(d.data)}</small><span class="feito">${ok}/${tot}</span></button>`; }).join('')}</div></div>`;
@@ -180,7 +185,7 @@ async function render(){
       h += `<div class="story ${feito(k)?'ok':''}" style="--cor:var(${cor})"><div class="s-topo"><span class="hora">${esc(st.hora || '')}</span><span class="tipo">${esc(st.tipo || '')}</span><span class="passo">${esc([st.momento, st.passo].filter(Boolean).join(' · '))}</span>
         <label class="marcar"><input type="checkbox" data-k="${esc(k)}" ${feito(k)?'checked':''}> postado</label></div>
         ${st.texto ? `<div class="texto">${esc(st.texto)}</div>` : ''}
-        <dl class="campos">${campos.map(([n,v]) => `<dt>${n}</dt><dd>${n==='Link' ? linkify(v) : esc(v)}</dd>`).join('')}</dl></div>`;
+        <dl class="campos">${campos.map(([n,v]) => `<dt>${n}</dt><dd>${n==='Link' ? linkify(v) : esc(v)}</dd>`).join('')}</dl>${baixar(st.baixar)}</div>`;
     });
     h += `</div></div>`;
   }
