@@ -11,20 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3EBDF; --surface:#FFFFFF; --ink:#5A3A2E; --muted:#8A6E60; --line:#E2D5C3;
-  --mint:#C8603A; --mint-soft:#F6E2D6; --chip:#EADFCF; --sombra:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#5A3A2E; --muted:#8A6E60; --line:#ECE4D8;
+  --mint:#C8603A; --mint-soft:#FBEFD2; --chip:#F6F1EA; --sombra:0 1px 2px rgba(0,0,0,.03),0 6px 18px rgba(90,58,46,.06);
+  --amarelo:#C99A2E; --verde:#6F8A5C;
   --conexao:#C8603A; --autoridade:#3F6B52; --venda:#B0831F; --rotina:#7A6A9A; --dica:#2F7A8A; --interacao:#A0526B;
   --display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#241913; --surface:#33241C; --ink:#F3EBDF; --muted:#CBB6A6; --line:#402E25; --mint:#E07B52; --mint-soft:#432219; --chip:#402E25; --sombra:none;
-    --conexao:#E07B52; --autoridade:#7FB394; --venda:#D9AE4A; --rotina:#B3A4D6; --dica:#6FBACB; --interacao:#D98AA3;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#241913; --surface:#33241C; --ink:#F3EBDF; --muted:#CBB6A6; --line:#402E25; --mint:#E07B52; --mint-soft:#432219; --chip:#402E25; --sombra:none;
-  --conexao:#E07B52; --autoridade:#7FB394; --venda:#D9AE4A; --rotina:#B3A4D6; --dica:#6FBACB; --interacao:#D98AA3;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);font-size:15px;line-height:1.5}
@@ -79,6 +70,15 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:
 .legenda span{display:flex;align-items:center;gap:5px}
 .legenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
 @media print{header .topo,.filtros,.tiras,.marcar{display:none}.dia,.semana-card{box-shadow:none}}
+
+h1{color:var(--mint)}
+h1 mark{background:none!important;color:var(--amarelo)!important;padding:0!important}
+.card:nth-of-type(3n+1) h2,.semana-card h2{color:var(--mint)}
+.card:nth-of-type(3n+2) h2{color:var(--verde)}
+.card:nth-of-type(3n) h2{color:var(--amarelo)}
+.card h2 i{color:inherit;opacity:.7}
+.dia h3{color:var(--verde)}
+#tema{display:none}
 </style>
 </head>
 <body>
@@ -191,7 +191,7 @@ async function render(){
 }
 $('irHoje').onclick = () => { escolherPadrao(); render(); };
 const raiz = document.documentElement;
-try { const tm = localStorage.getItem('nc-tema'); if (tm) raiz.dataset.theme = tm; } catch(e) {}
+
 $('tema').onclick = () => { const escuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; raiz.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('nc-tema', raiz.dataset.theme); } catch(e) {} };
 carregar();
 </script>

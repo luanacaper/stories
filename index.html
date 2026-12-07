@@ -11,20 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3EBDF; --surface:#FFFFFF; --ink:#5A3A2E; --muted:#8A6E60; --line:#E2D5C3;
-  --mint:#C8603A; --mint-soft:#F6E2D6; --orange:#B0831F; --chip:#EADFCF; --salvia:#9CAF88;
-  --warn:#C2410C; --sombra:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#5A3A2E; --muted:#8A6E60; --line:#ECE4D8;
+  --mint:#C8603A; --mint-soft:#FBEFD2; --orange:#B8861B; --chip:#F6F1EA; --salvia:#6F8A5C;
+  --amarelo:#C99A2E; --verde:#6F8A5C;
+  --warn:#C2410C; --sombra:0 1px 2px rgba(0,0,0,.03),0 6px 18px rgba(90,58,46,.06);
   --display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#241913; --surface:#33241C; --ink:#F3EBDF; --muted:#CBB6A6; --line:#402E25;
-    --mint:#E07B52; --mint-soft:#432219; --orange:#D9AE4A; --chip:#402E25; --warn:#D9AE4A; --sombra:none;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#241913; --surface:#33241C; --ink:#F3EBDF; --muted:#CBB6A6; --line:#402E25;
-  --mint:#E07B52; --mint-soft:#432219; --orange:#D9AE4A; --chip:#402E25; --warn:#D9AE4A; --sombra:none;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);font-size:15px;line-height:1.5}
@@ -99,6 +90,15 @@ body.campanha .so-dia{display:none}
 .flutua{position:fixed;right:18px;bottom:18px;z-index:8;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:14px 22px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:13px;z-index:9}
 footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
+
+h1{color:var(--mint)}
+h1 mark{background:none!important;color:var(--amarelo)!important;padding:0!important}
+.card:nth-of-type(3n+1) h2,.semana-card h2{color:var(--mint)}
+.card:nth-of-type(3n+2) h2{color:var(--verde)}
+.card:nth-of-type(3n) h2{color:var(--amarelo)}
+.card h2 i{color:inherit;opacity:.7}
+.dia h3{color:var(--verde)}
+#tema{display:none}
 </style>
 </head>
 <body>
@@ -554,7 +554,7 @@ $('baixar').onclick = () => { const t = gerar(); const b = new Blob([t], {type:'
 let tt; function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => el.hidden = true, 2200); }
 
 const raiz = document.documentElement;
-try { const tm = localStorage.getItem('nc-tema'); if (tm) raiz.dataset.theme = tm; } catch(e) {}
+
 $('tema').onclick = () => {
   const escuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   raiz.dataset.theme = escuro ? 'light' : 'dark';
