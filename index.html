@@ -96,6 +96,7 @@ body.campanha .so-dia{display:none}
 .reco .usar{margin-top:8px}
 .venda .emp{margin-top:8px}
 .aviso{background:var(--mint-soft);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px}
+.flutua{position:fixed;right:18px;bottom:18px;z-index:8;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:14px 22px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:13px;z-index:9}
 footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
 </style>
@@ -173,6 +174,8 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
 
       <section class="card">
         <h2><i>5.</i> Temas do mês e conexão</h2>
+        <label for="ideias">O que você já pensou pra semana <span class="dica">livre: ideias, stories que quer fazer, ordem, frases, qualquer coisa</span></label>
+        <textarea id="ideias" rows="4" placeholder="ex.: quero mostrar a montagem da árvore na quinta; quero falar que parei de editar à noite; story do Cauê no banho com a música do Natal"></textarea>
         <label>Datas que caem no período <span class="dica">clique para incluir</span></label>
         <div class="chips" id="datas"></div>
         <label for="temas">Temas do mês <span class="dica">ex.: Natal, férias, volta às aulas</span></label>
@@ -194,8 +197,7 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
       <section class="card">
         <h2><i>6.</i> O prompt</h2>
         <p class="dica">Cole no Claude Code aberto na pasta do vault (vibehub-os).</p>
-        <div class="saida" id="saida"></div>
-        <div class="barra">
+        <div class="barra" style="margin:0 0 10px">
           <span class="cont" id="cont"></span>
           <span style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn sec peq" id="limpar" type="button">Limpar semana</button>
@@ -203,12 +205,14 @@ footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
             <button class="btn" id="copiar" type="button">Copiar prompt</button>
           </span>
         </div>
+        <div class="saida" id="saida"></div>
         <ul class="check" id="check"></ul>
       </section>
     </div>
   </div>
   <footer>Método S.A.C. (Carol Castro) + benchmark das criadoras + a sua voz. Os dados ficam só neste navegador.</footer>
 </div>
+<button class="btn flutua" id="copiar2" type="button">Copiar prompt</button>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -252,7 +256,7 @@ function br(s){ if(!s) return ''; const [a,m,d] = s.split('-'); return d + '/' +
 function dataDe(s){ const [a,m,d] = s.split('-').map(Number); return new Date(a, m-1, d, 12); }
 
 const PADRAO = { marca:'luhcaper', inicio: proximaSegunda(), periodo:'7', modo:'dia', dias:{}, vendas:[{nome:'',tipo:TIPOS[0],link:'',porque:''}],
-  datasSel:[], temas:'', conexao:'', ganchos:'', personagens:'', quadros:null, energia:ENERGIAS[0],
+  datasSel:[], ideias:'', temas:'', conexao:'', ganchos:'', personagens:'', quadros:null, energia:ENERGIAS[0],
   lancProduto:'', lancAbre:'', lancFecha:'', lancAntecip:'', lancDor:'' };
 let estado = JSON.parse(JSON.stringify(PADRAO));
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(estado)); }catch(e){} }
@@ -419,7 +423,7 @@ function renderQuadros(){
   if (!estado.personagens) estado.personagens = m.personagens;
 }
 function camposSimples(){
-  ['inicio','periodo','temas','conexao','ganchos','personagens','lancProduto','lancAbre','lancFecha','lancAntecip','lancDor'].forEach(id => {
+  ['inicio','periodo','ideias','temas','conexao','ganchos','personagens','lancProduto','lancAbre','lancFecha','lancAntecip','lancDor'].forEach(id => {
     const el = $(id); el.value = estado[id] || '';
     el.oninput = el.onchange = () => { estado[id] = el.value; salvar(); if (id === 'inicio' || id === 'periodo') { renderDias(); renderDatas(); } gerar(); };
   });
@@ -510,6 +514,7 @@ function gerar(){
     L.push('');
   } else { L.push('**O que vender:** nada definido. Mantenha só conexão, autoridade e o grupo/link fixo, se a marca tiver.'); L.push(''); }
   if (datas.length || estado.temas) { L.push(`**Temas e datas do mês (não perder o timing):** ${[...datas, estado.temas].filter(Boolean).join('; ')}.`); L.push(''); }
+  if (estado.ideias && estado.ideias.trim()) { L.push(`**O que eu já pensei pra semana (use tudo, encaixe nos dias certos e no método; se algo for contra a Carol, me diga como ajustar no resumo):**`); L.push(estado.ideias.trim()); L.push(''); }
   if (estado.conexao) { L.push(`**O que está acontecendo na minha vida:** ${estado.conexao}`); L.push(''); }
   if (estado.ganchos) { L.push(`**Ganchos guardados:** ${estado.ganchos}`); L.push(''); }
   if (estado.personagens) { L.push(`**Quem pode aparecer:** ${estado.personagens}.`); L.push(''); }
@@ -535,7 +540,7 @@ function checar(dias, vendas, lanc){
   else itens.push([vendas.length > 0, vendas.length ? `${vendas.length} produto(s) pra indicar` : 'Nenhum produto: a semana fica só de conexão']);
   itens.push([vendas.every(v => !v.empurrao || v.preco), 'Preço nos produtos com empurrão (decide o modo)']);
   itens.push([vendas.every(v => v.link), vendas.every(v => v.link) ? 'Links preenchidos' : 'Falta link em algum produto']);
-  itens.push([!!(estado.conexao || estado.ganchos), 'Assunto de conexão ou gancho da vida real']);
+  itens.push([!!(estado.ideias || estado.conexao || estado.ganchos), 'Assunto de conexão ou gancho da vida real']);
   $('check').innerHTML = itens.map(([ok, t]) => `<li class="${ok ? '' : 'nao'}">${t}</li>`).join('');
 }
 function render(){ renderMarcas(); renderDias(); renderVendas(); renderDatas(); renderQuadros(); camposSimples(); gerar(); }
@@ -543,7 +548,7 @@ function mudou(){ salvar(); render(); }
 
 $('addVenda').onclick = () => { estado.vendas.push({nome:'',tipo:TIPOS[0],link:'',porque:''}); mudou(); };
 $('limpar').onclick = () => { if (!confirm('Limpar a semana inteira?')) return; const marca = estado.marca; estado = JSON.parse(JSON.stringify(PADRAO)); estado.marca = marca; mudou(); toast('Semana limpa'); };
-$('copiar').onclick = () => { const t = gerar(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Prompt copiado. Cole no Claude Code'), () => reserva(t)); };
+$('copiar').onclick = $('copiar2').onclick = () => { const t = gerar(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Prompt copiado. Cole no Claude Code'), () => reserva(t)); };
 function reserva(t){ const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast('Prompt copiado'); } catch(e) { toast('Selecione e copie'); } a.remove(); }
 $('baixar').onclick = () => { const t = gerar(); const b = new Blob([t], {type:'text/markdown'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `prompt-stories-${estado.inicio}.md`; a.click(); URL.revokeObjectURL(a.href); };
 let tt; function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => el.hidden = true, 2200); }
