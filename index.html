@@ -228,7 +228,15 @@ const MARCAS = {
       'Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Stories.md',
       'Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/1-Ideias/Benchmark/ANALISE - Padrões de stories das criadoras.md'
     ],
-    personagens: 'Cauê (meu filho), meu marido',
+    personagens: 'Cauê (meu filho, aparece bastante mas nunca é o centro da narrativa), meu marido',
+    regras: [
+      'Eu falo todo dia e prefiro: pelo menos o bom dia e o fechamento das narrativas falados olhando pra câmera; sexta quase toda falada.',
+      'Venda leve todo dia, menos segunda: 1 "Achado do dia da Luh" que nasce da cena do dia (o que eu uso no meu setup e na minha casa de criadora: assim a venda também é autoridade). Na segunda o produto aparece na cena sem link, pra gerar pedido.',
+      'Grupo sempre pelo nome: Economiza.ai, dito do mesmo jeito. Bloco curto do grupo à noite umas 2 vezes na semana (quem economizou, quanto, "é spam?", link).',
+      'Prova de autoridade que eu tenho: prints autorizados de vendas de valor alto de um cliente que uniu estratégia com criadores + tráfego pago. Pode mostrar, sem identificar o cliente (nome, logo, produto e @ borrados).',
+      'Sticker de horário (relógio) só em alguns stories, não em todos. Feed ainda não definido: não planeje "acabei de postar".',
+      'Ideias do que vender no dia a dia (só o que eu uso de verdade, preço e link reais): bebê e introdução alimentar (pratinho com ventosa, colher e babador de silicone, assento de elevação, mordedor, copo de transição); setup de criadora (tripé, luz, microfone de lapela, suporte de celular); home office (luminária, organizador de mesa, caneca térmica, planner do ano novo); casa e Natal (enfeites, pisca-pisca, aromatizador, manta, organizadores); cuidado rápido (cabelo e pele do dia a dia).'
+    ],
     quadros: ['Bom dia real', 'Rotina de trabalho em casa', 'Dica do dia', 'Achado do dia da Luh', 'Boa noite / conversa']
   },
   aime: {
@@ -450,6 +458,7 @@ function gerar(){
   L.push(`- Use a skill de voz da marca **${m.skill}**. O público está definido nela; escreva para esse público e na voz dela.`);
   L.push('- Leia também:');
   m.arquivos.forEach(a => L.push(`  - ${a}`));
+  if (m.regras) { L.push(`- Regras fixas de ${m.nome} (combinadas comigo, valem toda semana):`); m.regras.forEach(x => L.push(`  - ${x}`)); }
   L.push('- Não invente número, preço, resultado nem depoimento. Onde faltar dado, escreva [CONFIRMAR].');
   L.push('');
   L.push(`## 2. Modo: ${MODOS[modo].nome.toUpperCase()}`);
@@ -479,6 +488,9 @@ function gerar(){
     L.push('- **Tudo é intencional, mesmo o que parece espontâneo.** Cada story tem um objetivo e uma mensagem que fica "grudada" no seguidor (um valor da marca). Se aparece o cachorro, o filho ou o café, diga qual valor aquilo comunica e por que entra.');
     L.push('- **Venda como dica de amiga, nunca como lançamento.** Use o padrão das criadoras do benchmark: cena de uso real primeiro, link no story seguinte, com print do direct pedindo quando houver, sticker "NOME DO PRODUTO + motivo/preço real", prova da loja, e mostrar também o que não presta. No máximo 1 ou 2 links por dia, no fim de uma cena. Nada de "garanta já", contagem regressiva ou "últimas vagas".');
     L.push('- Use o ritmo da semana da Carol: segunda leve e curta (sem venda); quarta pode ter sequência de nível de consciência; sexta mais intimista; sábado descontraído; domingo afetivo, com a "venda desapegada" de um produto barato usado na cena.');
+    L.push('- **Crie o pedido antes do link** (padrão das criadoras do benchmark): o produto aparece na cena sem link, uma enquete do tipo "quer que eu garimpe X pra vocês?", e o print do direct pedindo. Dica de link no fim de cena com sticker "NOME BARATINHO ✨" + preço real + prova da loja (vendidos, nota). Nos dias de achado pode usar "comenta X que eu te mando o link".');
+    L.push('- **Direct sem ser pra comprar:** todo dia pelo menos 1 story que puxa resposta no direct por opinião ou história (uma opinião minha, talvez impopular; "me conta como é aí"; "concorda?"). A Carol diz que resposta no direct aumenta a visualização; não pode ser só pedido de link.');
+    L.push('- Domingo afetivo: a venda desapegada entra sem sticker de link, só "se quiser o link me chama no direct".');
     L.push('- No não linear pode variar de assunto ao longo dos dias, sem narrativa longa de nível de consciência e sem banner de "pra quem é".');
     L.push('- Use os dias 01 a 16 do calendário de 30 dias da Carol (10-webinario-30-dias) como banco de temas de conexão: um tema por dia (arrume-se comigo, comprinhas com propósito, um pensamento que tive hoje, um hábito que mudei, "isso é muito mais do que parece" etc.), adaptado ao meu público, sem repetir os temas usados nas últimas semanas (confira as semanas já publicadas em Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Stories/semanas/).');
   }
