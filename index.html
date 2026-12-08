@@ -228,6 +228,7 @@ const MARCAS = {
       'Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Stories.md',
       'Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/1-Ideias/Benchmark/ANALISE - Padrões de stories das criadoras.md'
     ],
+    semArrumese: true,
     personagens: 'Cauê (meu filho, aparece bastante mas nunca é o centro da narrativa), meu marido',
     regras: [
       'Eu falo todo dia e prefiro: pelo menos o bom dia e o fechamento das narrativas falados olhando pra câmera; sexta quase toda falada.',
@@ -492,7 +493,7 @@ function gerar(){
     L.push('- **Direct sem ser pra comprar:** todo dia pelo menos 1 story que puxa resposta no direct por opinião ou história (uma opinião minha, talvez impopular; "me conta como é aí"; "concorda?"). A Carol diz que resposta no direct aumenta a visualização; não pode ser só pedido de link.');
     L.push('- Domingo afetivo: a venda desapegada entra sem sticker de link, só "se quiser o link me chama no direct".');
     L.push('- No não linear pode variar de assunto ao longo dos dias, sem narrativa longa de nível de consciência e sem banner de "pra quem é".');
-    L.push('- Use os dias 01 a 16 do calendário de 30 dias da Carol (10-webinario-30-dias) como banco de temas de conexão: um tema por dia (arrume-se comigo, comprinhas com propósito, um pensamento que tive hoje, um hábito que mudei, "isso é muito mais do que parece" etc.), adaptado ao meu público, sem repetir os temas usados nas últimas semanas (confira as semanas já publicadas em Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Stories/semanas/).');
+    L.push('- Use os dias 01 a 16 do calendário de 30 dias da Carol (10-webinario-30-dias) como banco de temas de conexão: um tema por dia (' + (m.semArrumese ? '' : 'arrume-se comigo, ') + 'comprinhas com propósito, um pensamento que tive hoje, um hábito que mudei, "isso é muito mais do que parece" etc.), adaptado ao meu público, sem repetir os temas usados nas últimas semanas (confira as semanas já publicadas em Setores/Criador de Conteúdo/Processos/Conteúdo Próprio/Stories/semanas/).');
   }
   L.push('');
   L.push('## 3. Todo dia');
@@ -510,7 +511,7 @@ function gerar(){
   L.push('## 4. Como e o que gravar (me oriente em cada story)');
   L.push('- Para cada story diga: o que filmar ou fotografar, onde, enquadramento (fechado, médio ou aberto), se é câmera parada (frame estático) ou na mão, luz, se eu falo olhando pra câmera e o que falo, e qual foto minha usar (séria = autoridade, sorrindo = conexão, olhando pra câmera = CTA).');
   L.push('- Regras de gravação da Carol: celular parado de preferência, nada de câmera tremida, luz boa e ambiente minimamente organizado; olhar firme pra câmera (vira o celular pra não se ver); fotos minhas atualizadas (últimos 3 meses).');
-  L.push('- **Roupa:** para cada dia, sugira o look e o porquê, pensando no público e nos compromissos do dia. A Carol diz que a vestimenta importa e no contexto profissional não cabe desleixo (não é sobre maquiagem); no nicho feminino a estética importa; roupa coerente com o que eu prego e com o público que eu quero. Em dia de autoridade, algo mais arrumado; em dia de conexão em casa, confortável e bonito, nunca desleixado. Sugira um "arrume-se comigo" curto na semana se combinar com o público.');
+  L.push('- **Roupa:** para cada dia, sugira o look e o porquê, pensando no público e nos compromissos do dia. A Carol diz que a vestimenta importa e no contexto profissional não cabe desleixo (não é sobre maquiagem); no nicho feminino a estética importa; roupa coerente com o que eu prego e com o público que eu quero. Em dia de autoridade, algo mais arrumado; em dia de conexão em casa, confortável e bonito, nunca desleixado.' + (m.semArrumese ? ' Nunca faça "arrume-se comigo": o look é só orientação de roupa pra mim, não vira pauta.' : ' Sugira um "arrume-se comigo" curto na semana se combinar com o público.'));
   L.push('- No começo de cada dia, uma lista "gravar antes" com tudo que eu preciso captar (cenas, fotos, prints), na ordem do dia, pra eu gravar em lote.');
   L.push('');
   L.push('## 5. A minha semana');
